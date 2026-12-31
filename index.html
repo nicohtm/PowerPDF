@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PowerPDF</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width">
+<meta name="description" content="Schlanker PDF-Reader. Deine PDFs bleiben auf deinem Gerät.">
+<meta name="theme-color" content="#f8faf9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="application/l10n" type="application/l10n" href="locale.json">
+</head>
+<body>
+<header id="chrome">
+  <nav id="tabs" role="tablist" aria-label="Geöffnete PDFs" hidden></nav>
+  <div id="bar" role="toolbar" aria-label="Werkzeuge">
+    <div class="group" id="left"></div>
+    <div class="group" id="mid"></div>
+    <div class="group" id="right"></div>
+  </div>
+</header>
+<div id="edge" aria-hidden="true"></div>
+<main>
+  <aside id="side" aria-label="Seitenleiste" hidden>
+    <div id="sidetabs" role="tablist">
+      <button role="tab" data-side="pages" aria-selected="true">Seiten</button>
+      <button role="tab" data-side="outline" aria-selected="false">Inhalt</button>
+    </div>
+    <div id="pages"></div>
+    <div id="outline" hidden></div>
+  </aside>
+  <div id="stage">
+    <section id="home">
+      <div id="homehead">
+        <h1>Zuletzt gelesen</h1>
+        <span class="acts"><button class="plain" id="install" hidden>App installieren</button><button class="primary" id="homeopen">PDF öffnen</button></span>
+      </div>
+      <div id="recents"></div>
+      <p id="hint">Du kannst PDFs auch einfach in dieses Fenster ziehen.</p>
+    </section>
+    <form id="find" role="search" hidden>
+      <input id="findtext" type="text" placeholder="Im Dokument suchen" aria-label="Im Dokument suchen" autocomplete="off" spellcheck="false">
+      <output id="findcount"></output>
+      <button type="button" id="findprev" title="Vorheriger Treffer (Umschalt+Enter)"></button>
+      <button type="submit" id="findnext" title="Nächster Treffer (Enter)"></button>
+      <button type="button" id="findclose" title="Suche schließen (Esc)"></button>
+    </form>
+    <div id="colors" role="radiogroup" aria-label="Markerfarbe" hidden></div>
+    <div id="drop" hidden><span>Zum Öffnen loslassen</span></div>
+    <div id="toast" role="status" hidden></div>
+  </div>
+</main>
+<div id="menu" role="dialog" aria-label="Ansicht und Symbolleiste" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="print"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
